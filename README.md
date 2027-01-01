@@ -1,66 +1,47 @@
-# 近传 1.1
+# LanFerry
 
-一台电脑开启服务，其他设备在同一局域网内用浏览器加入。网页、二维码和传输服务都在本机运行，无需云端账号。
+English · [简体中文](README.zh-CN.md)
 
-## 从 Mac 开始
+Share text, images, and files between devices on the same local network. Run LanFerry on one computer, then connect from a phone, tablet, or another computer using a browser. Files stay on the host. The web interface and QR code generator work offline.
 
-1. 在「应用程序」中打开 **近传**，或按 ⌘ + 空格搜索。首次打开如系统询问本地网络和入站连接权限，请在可信网络下允许。
-2. 另一台设备用相机扫描主机网页的二维码，或在浏览器输入页面上的完整地址和六位连接码。连接地址通常为 `http://局域网地址:8787`，端口被占用时会自动更换。
-3. 在任意设备发送内容，其他设备会在几秒内看到记录。点击内容查看详情，点击复制或下载按钮保存。
+The macOS app and web interface use the Chinese name **近传**. The interface is currently in Simplified Chinese.
 
-关闭网页后服务继续运行。点击 Mac 菜单栏的 **⇄**，可以打开网页、显示连接二维码、发送剪贴板内容，或在「最近的传输」中复制文字和图片、另存文件。「退出近传」会停止服务，中断尚未完成的传输。
+## Quick start
 
-## Mac 菜单栏 ⇄ → 偏好设置
+1. Start the host on your computer. On macOS, open **近传** in Applications. Windows and Linux hosts can run the standalone server.
+2. Scan the QR code on the host page or enter the LAN address and six-digit pairing code in a browser.
+3. Paste text or an image, drop files, or choose a folder. Connected devices see new items in the shared history within a few seconds.
 
-| 选项 | 使用方式 |
-|---|---|
-| 全局发送快捷键 | 开启后按 Control + Option + Command + V（⌃⌥⌘V），将当前剪贴板中的文字或图片发送到共享区。不会持续监控剪贴板。 |
-| 发送剪贴板前确认 | 默认为开启。关闭后，点击发送或按快捷键即可直接分享。 |
-| 接收通知 | 开启后收到其他设备的新内容会显示系统通知，首次启用需要允许通知权限。 |
-| 登录时启动 | 由 macOS 管理登录项，系统如需批准，可在系统设置中确认。 |
-| 选择自动保存文件夹 | 选定文件夹后，新收到的图片和文件会额外保存到该目录，重名自动编号。不会自动保存文字、补存历史记录或跟随共享区删除副本。 |
+The host uses TCP port 8787 by default and switches to an available port if necessary. Use the address shown on the host. Keep the local administration link private.
 
-快捷键、通知、自动保存和登录时启动默认关闭。自动保存的副本按文件名放在同一个目录，若要保留文件夹结构，请使用网页的打包下载。请勿自动打开不明来源的文件。
+## Features
 
-## 浏览器功能
+- Send up to 100,000 Unicode code points per message and up to 10 GB per file.
+- Preview images, audio, and video. Select multiple items to download a ZIP with the folder hierarchy preserved.
+- Search the shared history, rename devices, revoke access, or remember a trusted browser for 30 days.
+- Keep records until manually deleted or automatically remove them after one hour, one day, or one week.
+- On macOS, use the **⇄** menu for QR pairing, recent transfers, clipboard sharing, notifications, automatic saving, and launch at login.
 
-- **文字**　单条上限 100,000 个 Unicode 码点。超过上限保留原文并显示超出的数量。按 ⌘ + Enter 或 Ctrl + Enter 发送。
-- **粘贴图片**　在页面按 ⌘ + V 或 Ctrl + V。默认先预览和确认，可在网页设置里关闭确认。网页和菜单栏的确认选项相互独立。
-- **文件和文件夹**　选择或拖放文件及文件夹。文件逐个发送，支持查看进度和取消剩余队列。单文件最大 10 GB，共享区 20 GB、500 条，主机额外预留约 1 GB 磁盘空间。中断后需要重新上传。空目录不会传输。
-- **打包下载**　在传输记录中点「多选」，选择需要的内容，再点「打包下载」。ZIP 中保留目录层级，文字另存为 TXT 文件。可先按文件夹名搜索，再全选当前结果。
-- **预览**　支持 JPEG、PNG、GIF、WebP 的缩放、旋转、左右切换和复制。复制得到原尺寸静态图，下载可保留原文件。局域网 HTTP 页面或部分浏览器可能限制图片复制，可右键或长按图片。常见视频、音频可直接播放，实际支持取决于浏览器和编码。
-- **网页设置**　支持跟随系统、浅色或深色外观。主机可选择连接地址，重置连接码，或开启 1 小时、24 小时、7 天自动清理。默认手动删除。启用后会立即清理已超过时限的记录，再每分钟检查一次。过期内容在主机下次启动时也会清理。
-- **设备管理**　点击顶部的设备图标修改当前设备名称。主机可移除访客会话，或信任某个浏览器 30 天。授权后让访客页面保持打开几秒以保存 Cookie。清除 Cookie、无痕浏览或更换访问地址可能需要重新验证。在线数量按近期活跃的浏览器会话统计。
+## Privacy
 
-## 范围与隐私
+Use only on trusted networks. Transfers use unencrypted HTTP. Every connected browser can read all retained items, including those from previous sessions. Do not expose the port to the public internet. Reset the pairing code to revoke guest sessions and trusted browsers.
 
-所有已连接的设备均可查看和下载全部共享内容，包含之前保留的记录。主机可删除任意条目，其他设备只能撤回自己在当前会话中发送的内容。移除设备不会更换连接码，如需防止对方再次使用原码加入，请重置连接码。重置会让旧二维码、访客会话及所有信任授权失效。普通重启会更换连接码，保留有效的信任授权。
+The shared history has a 20 GB capacity and a 500-item limit. Deleting an item does not remove copies already downloaded or saved elsewhere.
 
-使用 IPv4 和 HTTP 明文传输，请仅在可信局域网使用，不要公开分享二维码或把端口映射到公网。记录存储在主机本地，Mac 目录为 `~/Library/Application Support/Jinchuan/`。请通过网页下载原文件。删除共享记录不会删除另存的副本。
+## Build from source
 
-如果连不上，请确认双方在同一个网络内，路由器未启用访客隔离，主机没有休眠。其他设备需要使用主机页面上的局域网地址。更新软件后，旧网页请刷新，未受信任设备需要重新连接。
-
-## 其他电脑作为主机
-
-- **Mac**　解压 `近传-macOS.zip`，将近传拖到「应用程序」。通用版支持 macOS 13 及以上的 Apple 芯片和 Intel Mac。本地临时签名，未经过 Apple 公证。
-- **Windows x64**　在「其他平台」中双击 `jinchuan-windows-amd64.exe`，保留控制台窗口。程序会尝试打开默认浏览器，也可以用窗口打印的管理链接。关闭窗口或按 Ctrl + C 停止。
-- **Linux**　根据处理器选择 `jinchuan-linux-amd64` 或 `jinchuan-linux-arm64`。赋予可执行权限后在终端运行。示例见下方。按 Ctrl + C 停止。若使用无桌面的 NAS，可用终端显示的局域网地址和连接码进入访客界面，管理页面仅允许本机回环连接。
+The server uses the Go standard library and embeds the web assets. Use Go 1.26.12 or later.
 
 ```sh
-chmod +x jinchuan-linux-amd64
-./jinchuan-linux-amd64 -port 8787 -data "$HOME/Jinchuan"
+go test ./...
+go run . -port 8787
 ```
 
-Windows 和 Linux 为独立命令行服务端，提供相同的网页功能。菜单栏、系统通知、全局快捷键和自动保存属于 Mac 版。终端打印的本机管理链接请勿外传。
-
-## 源码与构建
-
-后端使用 Go 标准库，网页资源嵌入程序。Mac 启动器使用 Swift 和 AppKit。二维码库许可见 [NOTICE](web/NOTICE.txt)。在安装 Go 1.26.12 和 Xcode Command Line Tools 的 Mac 上运行以下命令。
+The macOS menu bar app uses Swift and AppKit. Run the build scripts on a Mac with Xcode Command Line Tools installed.
 
 ```sh
-go test -race ./...
-./build.sh
-./portable.sh
+./build.sh       # Universal macOS 13+ app and ZIP
+./portable.sh    # Windows x64 and Linux x64 / ARM64 servers
 ```
 
-开发时使用 `go run . -port 8787`，仅在本机浏览器打开终端打印的管理链接。
+The macOS build is ad hoc signed and has not been notarized by Apple. See the [QR library notice](web/NOTICE.txt) for third-party licensing.
