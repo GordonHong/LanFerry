@@ -1,0 +1,19 @@
+# Local builds
+/*.app/
+/*.zip
+/其他平台/
+/jinchuan
+/jinchuan.exe
+*.test
+*.out
+
+# Local app data and environment files
+/data/
+/Jinchuan/
+/settings.json
+/.lock
+*.part
+*.bin
+.env
+.env.*
+.DS_Store

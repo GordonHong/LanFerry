@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 205" fill="none">
+<defs>
+ <linearGradient id="frame" x2="0.9" y2="1"><stop stop-color="#54ccbe"/><stop offset="1" stop-color="#118f91"/></linearGradient>
+ <linearGradient id="screen" x2=".7" y2="1"><stop stop-color="#f4fffe"/><stop offset="1" stop-color="#b0f0e8"/></linearGradient>
+ <linearGradient id="base" x2=".2" y2=".9"><stop stop-color="#bdede7"/><stop offset="1" stop-color="#f7fffe"/></linearGradient>
+ <linearGradient id="folder" x2=".45" y2="1"><stop stop-color="#39dbc0"/><stop offset="1" stop-color="#05ae9f"/></linearGradient>
+ <filter id="blur" x="-40%" y="-100%" width="180%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+ <g id="star" fill="#30c7b6"><path d="M0-8Q1-1 7 0 1 1 0 8-1 1-7 0-1-1 0-8"/></g>
+</defs>
+<g opacity=".53" stroke="#fff" stroke-width="1.5" transform="rotate(-14 225 108)">
+ <ellipse cx="225" cy="108" rx="205" ry="81"/><ellipse cx="225" cy="108" rx="179" ry="70"/>
+</g>
+<g fill="#13a399" opacity=".22" filter="url(#blur)">
+ <ellipse cx="243" cy="169" rx="114" ry="13"/><ellipse cx="105" cy="178" rx="36" ry="6"/>
+</g>
+<!-- A laptop in three-quarter view -->
+<path d="M185 35Q187 26 197 27L345 39Q355 40 352 51L331 153 161 140Z" fill="url(#frame)" stroke="#159f9c" stroke-width="2"/>
+<path d="M181 35Q183 25 194 27L342 39Q351 40 349 50L327 152 157 139Z" fill="#f4fffe" stroke="#41b8b3" stroke-width="2"/>
+<path d="M188 38Q189 34 194 35L338 46Q342 46 341 51L322 143 166 132Z" fill="url(#screen)" stroke="#98dfda"/>
+<path d="m188 38 53 4-62 91-13-1z" fill="#fff" opacity=".42"/>
+<path d="m114 164 1-6 212-13-1 6q-1 4-7 6l-47 20q-5 2-13 1l-137-10q-7 0-8-4" fill="url(#frame)" stroke="#269f9c" stroke-width="1.5"/>
+<path d="m116 157 42-19 169 12-53 22q-6 2-14 2l-141-11q-11-1-3-6Z" fill="url(#base)" stroke="#60c8c2" stroke-width="1.5"/>
+<path d="m145 154 26-12 127 10-30 12Z" fill="#9dded9"/>
+<path d="m185 162 11-5 40 3-12 5z" fill="#cbf2ed" stroke="#90d8d4"/>
+<path d="m157 149 124 10m-117-14 126 10m-110-13-25 12m40-10-26 11m41-10-26 11m41-10-26 12m41-11-26 12m41-11-26 12m41-11-26 12m41-11-26 12" stroke="white" opacity=".9" stroke-width="1.3"/>
+<g transform="matrix(1 .08 -.2 1 228 65)">
+<path d="M0 5Q0 0 5 0H23L30 7H60Q65 7 65 12V44H0Z" fill="#009f94"/>
+<rect x="5" y="10" width="55" height="28" rx="3" fill="#fff"/>
+<rect y="15" width="66" height="33" rx="5" fill="url(#folder)"/>
+<path d="M34 39V23m-7 7 7-7 7 7" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.7"/>
+</g>
+<!-- phone and photo -->
+<g transform="matrix(.99 -.12 .07 1 64 74)">
+ <rect x="4" y="1" width="57" height="109" rx="11" fill="url(#frame)" stroke="#159594" stroke-width="2"/>
+ <rect width="56" height="109" rx="10" fill="#fff" stroke="#22aca8" stroke-width="2"/>
+ <rect x="4" y="5" width="48" height="98" rx="7" fill="url(#screen)"/>
+ <path d="M21 8h14M22 99h12" stroke="#43bdb4" stroke-width="3" stroke-linecap="round"/>
+ <rect x="10" y="34" width="36" height="34" rx="6" fill="white"/>
+ <circle cx="35" cy="43" r="4" fill="#ffca68"/>
+ <path d="M13 60 23 48q2-2 4 0l6 8 4-4 6 8v3H13Z" fill="url(#folder)"/>
+</g>
+<path d="M94 68C87 20 161 9 148 49S111 56 130 42Q161 18 208 55" stroke="#22b1a3" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/>
+<g transform="translate(139 36) rotate(-14)">
+ <path d="M0 11 47 0 24 34 19 19Z" fill="#0eb7a5"/>
+ <path d="M0 11 47 0 16 17Z" fill="#54dcc5"/><path d="M16 17 47 0 22 22 17 29Z" fill="#edfffe"/><path d="m17 29 5-7 3 3Z" fill="#018e88"/>
+</g>
+<use href="#star" x="53" y="55"/><use href="#star" x="361" y="123"/><use href="#star" x="303" y="21"/>
+<circle cx="39" cy="137" r="4" fill="#6ad8c9"/><circle cx="374" cy="68" r="3" fill="#35bfb1"/><circle cx="147" cy="105" r="4" stroke="#4ac6bc" stroke-width="2"/>
+</svg>

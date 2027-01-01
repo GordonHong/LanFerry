@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f8fa" />
+    <title>近传 · 局域网互传</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/qr.js"></script>
+    <script defer src="/app.js"></script>
+    <script defer src="/features.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand"><img src="/logo.svg" alt="" />近传</div>
+        <span class="subtitle">局域网互传</span>
+        <div class="space"></div>
+        <div id="controls" hidden>
+          <div class="status"><i></i><span id="status">服务运行中</span></div>
+          <button class="device" id="devices" title="查看在线设备">
+            <i data-i="devices"></i><span>在线设备</span><b id="count">1</b>
+          </button>
+          <button class="icon" title="设置" id="settings"><i data-i="settings"></i></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="join" class="card" hidden>
+        <img src="/logo.svg" width="60" alt="" />
+        <h1>连接近传</h1>
+        <p>输入主机页面上的 6 位连接码</p>
+        <form id="login">
+          <input
+            id="pin"
+            inputmode="numeric"
+            required
+            maxlength="6"
+            autocomplete="one-time-code"
+            pattern="[0-9]{6}"
+            placeholder="000000"
+            aria-label="连接码"
+          /><button class="primary">连接</button>
+        </form>
+        <small>连接后，所有在线设备都能查看共享内容</small>
+      </section>
+      <div id="home" hidden>
+        <section class="invite card" id="invite" hidden>
+          <button id="qr" title="放大二维码" aria-label="放大二维码"></button>
+          <div class="intro">
+            <h1>连接其他设备</h1>
+            <p id="how">同一局域网下，扫码连接或在浏览器输入下方地址</p>
+            <div class="credentials">
+              <button id="url" title="复制地址"><span></span><i data-i="copy"></i></button>
+              <div class="code">连接码 <strong id="code"></strong></div>
+            </div>
+          </div>
+          <img class="art" src="/connect.svg" alt="" />
+        </section>
+        <div class="grid">
+          <section class="card panel send">
+            <div class="row heading">
+              <i data-i="send"></i>
+              <h2>发送内容</h2>
+              <div class="space"></div>
+              <button class="link" id="folderButton"><i data-i="folder"></i>选择文件夹</button>
+            </div>
+            <input type="file" id="folder" webkitdirectory multiple hidden />
+            <input type="file" id="files" multiple hidden />
+            <button id="drop">
+              <svg width="76" height="60" viewBox="0 0 76 60" fill="none" aria-hidden="true">
+                <path d="M13 44a13 13 0 0 1 3-25 21 21 0 0 1 41-1 14 14 0 1 1 2 28H15" fill="#b7ede4" />
+                <path d="M20 49a11 11 0 0 1-1-22 19 19 0 0 1 37 1 11 11 0 0 1-1 21" fill="#ecfdf9" />
+                <path
+                  d="M27 49H18a12 12 0 1 1 0-24 19 19 0 0 1 37 0 12 12 0 1 1 1 24H47M37 54V25m-10 10 10-10 10 10"
+                  stroke="#0da997"
+                  stroke-width="3.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span><b>选择文件</b><span class="dragHint"> 或拖放到这里</span></span>
+              <small>支持多选，也可直接粘贴图片</small>
+            </button>
+            <div id="progress" hidden>
+              <div class="row">
+                <span id="filename"></span><b id="percent"></b
+                ><button class="icon" id="cancel" title="取消上传"><i data-i="close"></i></button>
+              </div>
+              <progress max="100"></progress>
+            </div>
+            <div class="divider">或发送文字</div>
+            <div class="editor">
+              <textarea
+                id="message"
+                placeholder="输入或粘贴文字、链接…"
+                aria-describedby="counter"
+                aria-label="发送文字"
+              ></textarea>
+              <div class="row">
+                <small id="counter"></small>
+                <div class="space"></div>
+                <button class="primary" id="send"><i data-i="send"></i>发送</button>
+              </div>
+            </div>
+          </section>
+          <section class="card panel history">
+            <div class="row heading">
+              <i data-i="history"></i>
+              <h2>传输记录</h2>
+              <span id="total">0</span>
+              <div class="space"></div>
+              <button class="link" id="multi">多选</button>
+              <button class="icon" title="搜索记录" id="search"><i data-i="search"></i></button>
+              <button class="icon" title="清空全部记录" id="clear" hidden><i data-i="trash"></i></button>
+            </div>
+            <input id="query" type="search" placeholder="搜索文字或文件名" hidden aria-label="搜索记录" />
+            <div id="filters">
+              <button class="selected" data-kind="all">全部</button><button data-kind="text">文字</button
+              ><button data-kind="image">图片</button><button data-kind="file">文件</button>
+            </div>
+            <div class="row" id="batch" hidden>
+              <button class="link" id="selectAll">全选</button><span class="space"></span
+              ><a class="primary" id="archive" download>打包下载</a>
+            </div>
+            <div id="list"></div>
+            <div id="empty">
+              <svg width="134" height="105" viewBox="0 0 134 105" fill="none" aria-hidden="true">
+                <ellipse cx="67" cy="91" rx="46" ry="6" fill="#eef3f6" />
+                <path
+                  d="M24 57 40 29Q42 26 46 26H88Q92 26 94 29L110 57V79Q110 85 104 85H30Q24 85 24 79Z"
+                  fill="#dae5ec"
+                  stroke="#b8ccd8"
+                  stroke-width="2"
+                />
+                <g transform="rotate(10 67 43)">
+                  <rect
+                    x="46"
+                    y="12"
+                    width="48"
+                    height="59"
+                    rx="5"
+                    fill="#e2f6f3"
+                    stroke="#a4dcd7"
+                    stroke-width="2"
+                  />
+                </g>
+                <g transform="rotate(-9 66 46)">
+                  <rect
+                    x="40"
+                    y="17"
+                    width="50"
+                    height="58"
+                    rx="5"
+                    fill="#fff"
+                    stroke="#becfda"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M51 29H78M51 37H71M51 45H64"
+                    stroke="#d3e0e7"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                </g>
+                <path
+                  d="M24 57H49L55 67H79L85 57H110V79Q110 85 104 85H30Q24 85 24 79Z"
+                  fill="#f3f8fb"
+                  stroke="#b8ccd8"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M24 18V28M19 23H29M113 34V42M109 38H117"
+                  stroke="#79d3c8"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <circle cx="121" cy="65" r="3" fill="#c1e9e3" />
+                <circle cx="13" cy="50" r="2.5" fill="#bdced9" />
+              </svg>
+              <h3>暂无传输记录</h3>
+              <p>发送的内容会自动显示在这里</p>
+            </div>
+          </section>
+        </div>
+        <footer><i data-i="shield"></i>仅在局域网内传输，数据保存在主机上</footer>
+      </div>
+    </main>
+    <dialog>
+      <div class="row">
+        <h2 id="title"></h2>
+        <div class="space"></div>
+        <button class="icon" title="关闭" id="close"><i data-i="close"></i></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <div id="drag" hidden>松开即可发送文件</div>
+  </body>
+</html>
