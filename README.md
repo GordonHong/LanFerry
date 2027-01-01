@@ -45,3 +45,7 @@ bash portable.sh    # Windows x64 and Linux x64 / ARM64 servers
 ```
 
 The macOS build is ad hoc signed and has not been notarized by Apple. See the [QR library notice](web/NOTICE.txt) for third-party licensing.
+
+---
+
+Made by [Celswin](https://github.com/Celswin)

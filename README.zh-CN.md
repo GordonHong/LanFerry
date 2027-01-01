@@ -66,3 +66,7 @@ bash portable.sh
 ```
 
 开发时使用 `go run . -port 8787`，仅在本机浏览器打开终端打印的管理链接。
+
+---
+
+Made by [Celswin](https://github.com/Celswin)
