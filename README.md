@@ -40,8 +40,8 @@ go run . -port 8787
 The macOS menu bar app uses Swift and AppKit. Run the build scripts on a Mac with Xcode Command Line Tools installed.
 
 ```sh
-./build.sh       # Universal macOS 13+ app and ZIP
-./portable.sh    # Windows x64 and Linux x64 / ARM64 servers
+bash build.sh       # Universal macOS 13+ app and ZIP
+bash portable.sh    # Windows x64 and Linux x64 / ARM64 servers
 ```
 
 The macOS build is ad hoc signed and has not been notarized by Apple. See the [QR library notice](web/NOTICE.txt) for third-party licensing.

@@ -61,8 +61,8 @@ Windows 和 Linux 为独立命令行服务端，提供相同的网页功能。�
 
 ```sh
 go test -race ./...
-./build.sh
-./portable.sh
+bash build.sh
+bash portable.sh
 ```
 
 开发时使用 `go run . -port 8787`，仅在本机浏览器打开终端打印的管理链接。
